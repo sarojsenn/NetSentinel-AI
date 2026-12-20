@@ -398,26 +398,23 @@ Tasks:
 
 **Expected Deliverable:** Complete AI Diagnosis and RL Simulator interfaces.
 
-## Member 6 – Shared Layout, Navigation and Integration
+## Member 6 – Settings
 
-**Status:** Implemented.
+**Status:** Pending.
 
-**Responsibility:** Develop the common application structure and integrate all frontend modules.
+**Responsibility:** Develop the application settings interface.
 
 Tasks:
-- Create the main sidebar.
-- Develop the top navigation bar.
-- Create shared dashboard layout components.
-- Implement React Router navigation.
-- Configure all application routes.
-- Develop the Settings page.
-- Implement reusable components.
-- Maintain common design tokens.
-- Integrate all six members' modules.
-- Ensure consistent styling and responsiveness.
-- Coordinate frontend API integration when backend development begins.
+- Create the Settings page.
+- Develop the user profile section.
+- Create account settings controls.
+- Implement notification preferences.
+- Add monitoring preferences.
+- Develop light and dark theme preferences.
+- Display application information.
+- Ensure the page is responsive and consistent with the existing dashboard design.
 
-**Expected Deliverable:** A unified application structure with all frontend modules integrated.
+**Expected Deliverable:** A complete Settings page.
 
 ---
 
