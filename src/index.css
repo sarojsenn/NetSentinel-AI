@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 238 241 236; --surface: 250 251 248; --ink: 24 38 36; --muted: 98 112 108;
+  --in: 15 123 108; --out: 191 120 20; --bad: 176 62 46; --ok: 36 125 75;
+}
+:root { --line: 206 213 205; }
+.dark {
+  --bg: 14 22 22; --surface: 20 31 31; --line: 41 58 56; --ink: 226 235 230; --muted: 140 160 154;
+  --in: 62 190 165; --out: 226 160 70; --bad: 224 108 90; --ok: 96 196 130;
+}
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { @apply bg-bg text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid rgb(var(--in)); outline-offset: 2px; }
+/* Faint measurement grid behind the content area, like chart paper */
+.paper { background-image: linear-gradient(rgb(var(--line) / .35) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .35) 1px, transparent 1px); background-size: 32px 32px; }
+.panel { @apply bg-surface border border-line rounded-md; }
+.btn { @apply inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 text-sm font-medium border border-line rounded bg-surface hover:border-ink/40 transition-colors; }
+.btn-primary { @apply bg-ink text-bg border-ink hover:bg-ink/90; }
+/* Scroll reveal: short and subtle, disabled for reduced motion */
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; }
+.reveal.in-view { opacity: 1; transform: none; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(var(--ok) / .5); } 100% { box-shadow: 0 0 0 7px rgb(var(--ok) / 0); } }
+.live-dot { animation: pulse-ring 2s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .live-dot { animation: none; }
+}

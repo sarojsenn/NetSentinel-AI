@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap');
+
+/* Lamp login popup. Scoped to .lm. Palette: deep greens only (primary #178f5f, same as the landing buttons). */
+.lm { --acc: #5fbf8f; --btn: #178f5f; --btn-h: #1ea06b; --ink: #f2f7f4; --mute: #9fb0a9; --edge: rgba(150, 220, 190, .2);
+  position: fixed; inset: 0; z-index: 200; overflow-y: auto; overflow-x: hidden; font-family: 'Outfit', system-ui, sans-serif; color: var(--ink);
+  background: rgba(4, 9, 8, .94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: lm-in .35s ease both; }
+@keyframes lm-in { from { opacity: 0; } }
+.lm * { box-sizing: border-box; }
+.lm :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+.lm-close { position: fixed; top: 20px; right: 20px; z-index: 5; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--edge); background: rgba(10, 21, 18, .7); color: var(--ink); cursor: pointer; transition: background .2s; }
+.lm-close:hover { background: rgba(23, 143, 95, .35); }
+.lm-glow { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1s ease; background: radial-gradient(ellipse 55% 70% at 50% 18%, rgba(23, 143, 95, .38), rgba(12, 60, 42, .18) 45%, transparent 75%); }
+.lm.is-on .lm-glow { opacity: 1; }
+
+.lm-stage { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 16px 40px; }
+
+/* Lamp */
+.lm-lamp { position: relative; width: 220px; height: 0; z-index: 1; }
+.lm-sway { position: absolute; left: 0; top: 0; width: 220px; transform-origin: 110px 0; }
+.lm-sway.go { animation: lm-sway 1.5s cubic-bezier(.3, .6, .4, 1); }
+@keyframes lm-sway { 0% { transform: rotate(0); } 15% { transform: rotate(5deg); } 40% { transform: rotate(-3.4deg); } 65% { transform: rotate(1.8deg); } 85% { transform: rotate(-.7deg); } 100% { transform: rotate(0); } }
+.lm-shade { display: block; width: 220px; height: 150px; overflow: visible; }
+.lm-bulb { opacity: .12; transition: opacity .7s ease; transform-origin: 110px 142px; }
+.lm.is-on .lm-bulb { opacity: 1; filter: drop-shadow(0 0 14px rgba(141, 240, 189, .95)); }
+.lm-beam { position: absolute; left: -90px; top: 138px; width: 400px; height: 560px; pointer-events: none; opacity: 0; transition: opacity .9s ease;
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(120, 235, 180, .42), rgba(23, 143, 95, .12) 55%, transparent 100%); }
+.lm.is-on .lm-beam { opacity: 1; }
+
+/* Pull cord */
+.lm-cord { position: absolute; left: 172px; top: 118px; width: 24px; display: flex; flex-direction: column; align-items: center; }
+.lm-cord i { display: block; width: 2px; height: calc(56px + var(--pull, 0px)); background: linear-gradient(180deg, #2c7a5a, #7ad5a8); transition: height .45s cubic-bezier(.3, 1.6, .5, 1); }
+.lm-cord.drag i, .lm-cord.drag .lm-knob { transition: none; }
+.lm-knob { width: 22px; height: 22px; margin-top: -1px; padding: 0; border-radius: 50%; border: 0; cursor: grab; touch-action: none; background: radial-gradient(circle at 35% 30%, #b9f5d6, #3bbf86 55%, #178f5f); box-shadow: 0 0 0 3px rgba(23, 143, 95, .25), 0 4px 10px rgba(0, 0, 0, .5); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); transform: translateY(0); }
+.lm-knob:active { cursor: grabbing; }
+.lm-cord .lm-knob { translate: 0 0; }
+.lm-hint { margin: 0; position: absolute; top: 250px; font-size: 15px; letter-spacing: .02em; color: var(--mute); opacity: 1; transition: opacity .5s; animation: lm-pulse 2.4s ease-in-out infinite; }
+.lm.is-on .lm-hint { opacity: 0; animation: none; pointer-events: none; }
+@keyframes lm-pulse { 50% { opacity: .45; } }
+
+/* Card */
+.lm-card { position: relative; z-index: 2; width: 100%; max-width: 440px; margin-top: 215px; padding: 20px 26px 22px; border: 1px solid var(--edge); border-radius: 18px;
+  background: linear-gradient(160deg, rgba(24, 48, 40, .86), rgba(9, 20, 17, .92)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8), 0 0 70px -20px rgba(23, 143, 95, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
+  opacity: 0; transform: translateY(26px) scale(.97); pointer-events: none; transition: opacity .7s ease .25s, transform .8s cubic-bezier(.2, .8, .2, 1) .25s; }
+.lm.is-on .lm-card { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Tabs: the green pill slides between Login and Sign Up */
+.lm-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 10px; background: rgba(5, 12, 10, .55); border: 1px solid var(--edge); }
+.lm-tabs i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 7px; background: var(--btn); box-shadow: 0 6px 16px -6px rgba(23, 143, 95, .8); transition: transform .5s cubic-bezier(.65, 0, .25, 1); }
+.lm-tabs[data-mode='signup'] i { transform: translateX(100%); }
+.lm-tabs button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; background: none; color: var(--mute); font: inherit; font-size: 17px; font-weight: 500; cursor: pointer; transition: color .35s; }
+.lm-tabs button.sel { color: #fff; }
+.lm-tabs button:not(.sel):hover { color: var(--ink); }
+
+.lm-card h2 { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -.01em; margin: 24px 0 4px; line-height: 1.2; }
+.lm-sub { margin: 0 0 20px; color: var(--mute); font-size: 16px; }
+.lm-fade { animation: lm-fade .5s ease both; }
+@keyframes lm-fade { from { opacity: 0; transform: translateY(6px); } }
+
+/* Collapsing rows: height animates with grid rows, so the card grows and shrinks smoothly */
+.lm-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.65, 0, .25, 1), opacity .4s ease; }
+.lm-collapse.open { grid-template-rows: 1fr; opacity: 1; }
+.lm-collapse > div { min-height: 0; overflow: hidden; }
+.lm-collapse .lm-field { padding-bottom: 14px; }
+.lm-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.lm-collapse .lm-field { margin-bottom: 0; }
+.lm-in { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 10px; background: rgba(5, 12, 10, .5); color: var(--mute); transition: border-color .2s, box-shadow .2s, color .2s; }
+.lm-in:hover { border-color: rgba(150, 220, 190, .38); }
+.lm-in:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(95, 191, 143, .2); color: var(--acc); }
+.lm-in input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; color: var(--ink); font: inherit; font-size: 16px; }
+.lm-in input:focus-visible { outline: none; }
+.lm-in input::placeholder { color: var(--mute); }
+.lm-in input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 40px #12231d inset; }
+.lm-in button { display: grid; place-items: center; background: none; border: 0; padding: 6px; color: var(--mute); cursor: pointer; border-radius: 6px; } .lm-in button:hover { color: var(--ink); }
+.lm-err { color: #ff9a8a; font-size: 13px; }
+.lm-row { display: flex; align-items: center; justify-content: space-between; font-size: 15px; padding: 0 0 14px; }
+.lm-check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.lm-check input { appearance: none; -webkit-appearance: none; width: 19px; height: 19px; margin: 0; border: 1.5px solid var(--mute); border-radius: 4px; background: transparent; display: grid; place-items: center; cursor: pointer; transition: background .15s, border-color .15s; }
+.lm-check input:checked { background: var(--btn); border-color: var(--btn); }
+.lm-check input:checked::after { content: ''; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.lm-link { color: var(--acc); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; } .lm-link:hover { text-decoration: underline; }
+.lm-submit { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border: 0; border-radius: 6px; background: var(--btn); color: #fff; font: inherit; font-size: 17px; font-weight: 500; cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+.lm-submit:hover { background: var(--btn-h); transform: translateY(-1px); box-shadow: 0 14px 28px -14px rgba(23, 143, 95, .8); }
+.lm-submit:active { transform: translateY(1px); }
+.lm-submit svg { transition: transform .25s; } .lm-submit:hover svg { transform: translateX(3px); }
+.lm-switch { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--edge); text-align: center; font-size: 15px; }
+.lm-note { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--mute); }
+
+@media (max-height: 760px) { .lm-card { margin-top: 195px; } .lm-card h2 { margin-top: 18px; } }
+@media (max-width: 480px) { .lm-card { padding: 16px 16px 18px; } .lm-lamp { transform: scale(.85); transform-origin: top center; } .lm-hint { top: 235px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lm, .lm-fade, .lm-hint, .lm-sway.go { animation: none; }
+  .lm-card, .lm-beam, .lm-glow, .lm-bulb, .lm-tabs i, .lm-collapse, .lm-cord i, .lm-knob { transition: none; }
+}
