@@ -165,32 +165,7 @@ The proposed system consists of six major stages:
 
 ---
 
-## 5. Technology Stack
-
-The following technologies are planned for the complete project.
-
-| Component | Technologies |
-|---|---|
-| Frontend | React.js, Vite |
-| Styling | Tailwind CSS |
-| Routing | React Router |
-| Charts | Recharts |
-| Icons | Lucide React |
-| Animations | Framer Motion, GSAP |
-| 3D Visualisation | Three.js, React Three Fiber, Drei |
-| Backend | Python, FastAPI |
-| Database | PostgreSQL |
-| Network Monitoring | Wireshark, TShark, Scapy |
-| Network Testing | Ping, iPerf3 |
-| Machine Learning | Scikit-learn, XGBoost |
-| Deep Learning | PyTorch |
-| Agentic AI | LangGraph, Gemini API (optional) |
-| Reinforcement Learning | Q-Learning |
-| Network Simulation | Mininet, Open vSwitch, Ryu |
-
----
-
-# 6. Frontend Development
+# 5. Frontend Development
 
 ## Current Development Phase
 
@@ -200,22 +175,11 @@ The frontend will act as the main interface through which users can monitor netw
 
 Initially, the frontend will use mock JSON data. Once the backend APIs and AI models are ready, the mock data will be replaced with actual API responses.
 
-### Frontend Technology Stack
-
-- React.js
-- Vite
-- Tailwind CSS
-- React Router DOM
-- Recharts
-- Lucide React
-- Framer Motion
-- Three.js (for selected visualisations)
-
-## 7. Frontend Pages and Modules
+## 6. Frontend Pages and Modules
 
 The application will contain the following main modules.
 
-### 7.1 Overview Dashboard
+### 6.1 Overview Dashboard
 
 The main dashboard will provide a summary of the current network condition.
 
@@ -230,7 +194,7 @@ The main dashboard will provide a summary of the current network condition.
 - Protocol Distribution.
 - AI-Generated Network Summary.
 
-### 7.2 Live Monitoring
+### 6.2 Live Monitoring
 
 This page will display live or periodically refreshed network performance information.
 
@@ -246,7 +210,7 @@ This page will display live or periodically refreshed network performance inform
 - Network Traffic Table.
 - Monitoring Start/Stop Controls.
 
-### 7.3 Performance Analytics
+### 6.3 Performance Analytics
 
 This module will focus on understanding network performance over time.
 
@@ -261,7 +225,7 @@ This module will focus on understanding network performance over time.
 - Anomaly Severity Indicators.
 - Time-Based Filtering.
 
-### 7.4 Security Centre
+### 6.4 Security Centre
 
 The Security Centre will provide an overview of potential security threats identified by the classification models.
 
@@ -276,7 +240,7 @@ The Security Centre will provide an overview of potential security threats ident
 - Suspicious Traffic Details.
 - Recent Security Alerts.
 
-### 7.5 AI Diagnosis
+### 6.5 AI Diagnosis
 
 This module will display the results of AI-powered network investigation.
 
@@ -290,7 +254,7 @@ This module will display the results of AI-powered network investigation.
 - Confidence or Evidence Indicators.
 - Investigation History.
 
-### 7.6 RL Network Simulator
+### 6.6 RL Network Simulator
 
 This module will visualise the Reinforcement Learning-based network optimisation process.
 
@@ -308,7 +272,7 @@ This module will visualise the Reinforcement Learning-based network optimisation
 
 **Note:** Optimisation will initially be evaluated in a simulated environment.
 
-### 7.7 Incident History
+### 6.7 Incident History
 
 This page will maintain a structured view of previously detected network events.
 
@@ -323,7 +287,7 @@ This page will maintain a structured view of previously detected network events.
 - Investigation Details.
 - Incident Filtering and Search.
 
-### 7.8 Settings
+### 6.8 Settings
 
 The settings module will provide basic application configuration.
 
@@ -337,11 +301,13 @@ The settings module will provide basic application configuration.
 
 ---
 
-# 8. Frontend Team Task Distribution
+# 7. Frontend Team Task Distribution
 
-The frontend development work is divided among six team members. Each member is responsible for developing a particular module while following the same design system and component structure.
+The Overview Dashboard and the shared application layout are implemented. The remaining team members will continue developing their assigned modules using the existing design system and mock data.
 
 ## Member 1 – Overview Dashboard
+
+**Status:** Implemented.
 
 **Responsibility:** Develop the main dashboard.
 
@@ -359,6 +325,8 @@ Tasks:
 
 ## Member 2 – Live Monitoring
 
+**Status:** Pending.
+
 **Responsibility:** Develop the live network monitoring interface.
 
 Tasks:
@@ -375,6 +343,8 @@ Tasks:
 
 ## Member 3 – Performance Analytics
 
+**Status:** Pending.
+
 **Responsibility:** Develop the network performance analysis module.
 
 Tasks:
@@ -390,6 +360,8 @@ Tasks:
 **Expected Deliverable:** A complete Performance Analytics interface.
 
 ## Member 4 – Security Centre and Incident History
+
+**Status:** Pending.
 
 **Responsibility:** Develop the security monitoring and incident management modules.
 
@@ -408,6 +380,8 @@ Tasks:
 
 ## Member 5 – AI Diagnosis and RL Simulator
 
+**Status:** Pending.
+
 **Responsibility:** Develop the AI investigation and network optimisation interfaces.
 
 Tasks:
@@ -425,6 +399,8 @@ Tasks:
 **Expected Deliverable:** Complete AI Diagnosis and RL Simulator interfaces.
 
 ## Member 6 – Shared Layout, Navigation and Integration
+
+**Status:** Implemented.
 
 **Responsibility:** Develop the common application structure and integrate all frontend modules.
 
@@ -445,25 +421,25 @@ Tasks:
 
 ---
 
-# 9. Frontend Design Guidelines
+# 8. Frontend Design Guidelines
 
 All team members must follow the same visual design system to maintain consistency throughout the application.
 
 ### Design Theme
 
-NetSentinel AI will use a clean, professional Network Operations Centre (NOC) dashboard design.
+The project uses a clean Network Operations Centre (NOC) design with a light application base and a matching dark theme.
 
-| Element | Colour |
-|---|---|
-| Main Background | `#F6F7F5` |
-| Sidebar Background | `#242B29` |
-| Primary Accent | `#527568` |
-| Primary Text | `#26312D` |
-| Secondary Text | `#737D79` |
-| Card Background | `#FFFFFF` |
-| Border | `#E4E8E5` |
-| Warning | Muted Amber |
-| Critical Alert | Restrained Red |
+| Element | Light Theme | Dark Theme |
+|---|---|---|
+| Page Background | `#EEF1EC` | `#0E1616` |
+| Card / Surface | `#FAFBF8` | `#141F1F` |
+| Primary Text | `#182624` | `#E2EBE6` |
+| Secondary Text | `#626C6C` | `#8CA09A` |
+| Border | `#CED3CD` | `#293A38` |
+| Incoming / Primary | `#0F7B6C` | `#3EBEA5` |
+| Outgoing / Warning | `#BF7814` | `#E2A046` |
+| Critical | `#B03E2E` | `#E06C5A` |
+| Success | `#247D4B` | `#60C482` |
 
 ### Design Principles
 
@@ -495,153 +471,42 @@ The following components should be reusable across pages:
 
 ---
 
-# 10. Frontend Project Structure
+# 9. Frontend Project Structure
 
-Suggested React project structure:
+Current React project structure:
 
 ```text
 NetSentinel-AI/
-│
 ├── public/
-│   ├── logo.svg
-│   └── assets/
-│
+│   ├── img/
+│   └── scene/
 ├── src/
-│   │
-│   ├── assets/
-│   │
 │   ├── components/
 │   │   ├── common/
-│   │   │   ├── MetricCard.jsx
-│   │   │   ├── ChartCard.jsx
-│   │   │   ├── StatusBadge.jsx
-│   │   │   └── DataTable.jsx
-│   │   │
+│   │   ├── dashboard/
 │   │   └── layout/
-│   │       ├── Sidebar.jsx
-│   │       ├── Navbar.jsx
-│   │       └── DashboardLayout.jsx
-│   │
-│   ├── pages/
-│   │   ├── Overview.jsx
-│   │   ├── LiveMonitoring.jsx
-│   │   ├── PerformanceAnalytics.jsx
-│   │   ├── SecurityCentre.jsx
-│   │   ├── AIDiagnosis.jsx
-│   │   ├── RLSimulator.jsx
-│   │   ├── IncidentHistory.jsx
-│   │   └── Settings.jsx
-│   │
 │   ├── data/
-│   │   └── mockData.js
-│   │
-│   ├── services/
-│   │   └── api.js
-│   │
+│   │   └── dashboardData.js
 │   ├── hooks/
-│   │
+│   │   └── useReveal.js
+│   ├── landing/
+│   ├── pages/
+│   │   ├── AuthPage.jsx
+│   │   ├── Landing.jsx
+│   │   └── Overview.jsx
 │   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-│
-├── .gitignore
+│   ├── auth.js
+│   ├── auth.css
+│   ├── index.css
+│   ├── landing.css
+│   └── main.jsx
+├── index.html
 ├── package.json
 ├── vite.config.js
 └── README.md
 ```
 
 The structure may be extended as the project grows. Each member should keep their module-specific components organised and reusable.
-
----
-
-# 11. Frontend Development Workflow
-
-The team will follow a modular development approach.
-
-1. Set up the common React + Vite project.
-2. Establish the design system and shared layout.
-3. Create the sidebar and navigation.
-4. Assign individual modules to team members.
-5. Develop individual pages using mock data.
-6. Test responsiveness and navigation.
-7. Integrate all modules into the common application.
-8. Replace mock data with backend API responses when available.
-9. Test the complete frontend with the integrated backend.
-
-### Git Collaboration
-
-Recommended workflow:
-
-- `main` – Stable integrated code.
-- `frontend-dev` – Main frontend development branch.
-- Individual feature branches for each member.
-
-Suggested branch names:
-
-```text
-feature/overview-dashboard
-feature/live-monitoring
-feature/performance-analytics
-feature/security-centre
-feature/ai-diagnosis-rl
-feature/layout-integration
-```
-
-Each member should commit their work to their feature branch and create a pull request for integration.
-
----
-
-# 12. Planned Datasets and Models
-
-The following datasets and models are planned for the AI components.
-
-### Datasets
-
-| Dataset | Purpose |
-|---|---|
-| CIC-IDS2017 | Primary dataset for network intrusion detection |
-| UNSW-NB15 | Additional dataset for network security analysis |
-| Live Network Metrics | Performance monitoring and anomaly detection |
-
-### Machine Learning Models
-
-| Model | Purpose |
-|---|---|
-| Isolation Forest | Network performance anomaly detection |
-| Random Forest | Network traffic classification |
-| XGBoost | Network traffic classification |
-| FFNN | Deep learning-based traffic classification |
-| Q-Learning | Network optimisation in simulation |
-
-Dataset selection, feature engineering, training, and evaluation will be handled as part of the AI development phase.
-
----
-
-# 13. Expected Outcome
-
-The final objective is to develop a unified intelligent network monitoring platform that combines:
-
-- Real-time network performance monitoring.
-- Machine Learning-based anomaly detection.
-- Network security traffic classification.
-- Agentic AI-based investigation and diagnosis.
-- Reinforcement Learning-based optimisation experiments.
-- An interactive and informative web dashboard.
-
-NetSentinel AI aims to demonstrate how traditional network monitoring can be enhanced through intelligent analysis, evidence-based diagnosis, and adaptive optimisation.
-
----
-
-## 14. Project Scope and Limitations
-
-- The project is intended for authorised network monitoring and analysis.
-- Security classification is limited to the traffic patterns supported by the trained models.
-- AI-generated diagnoses will be based on available evidence and should not be treated as guaranteed root causes.
-- Reinforcement Learning optimisation will initially operate in a simulated environment.
-- The frontend will initially use mock data until the backend APIs are integrated.
-- Actual real-time performance depends on the network data collection setup and deployment environment.
-
----
 
 **NetSentinel AI**
 
