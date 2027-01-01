@@ -3,7 +3,7 @@ import { LayoutDashboard, Radio, BarChart3, ShieldAlert, History, Stethoscope, F
 export const navGroups = [
   { label: 'Main', items: [
     { label: 'Overview', path: '/', icon: LayoutDashboard },
-    { label: 'Live Monitoring', path: '/live', icon: Radio },
+    { label: 'Live Monitoring', path: '/live-monitoring', icon: Radio },
     { label: 'Performance Analytics', path: '/analytics', icon: BarChart3 } ] },
   { label: 'Security', items: [
     { label: 'Security Centre', path: '/security', icon: ShieldAlert },
