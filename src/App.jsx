@@ -4,6 +4,7 @@ import DashboardLayout from './components/layout/DashboardLayout.jsx';
 import Overview from './pages/Overview.jsx';
 import Landing from './pages/Landing.jsx';
 import AuthPage from './pages/AuthPage.jsx';
+import LiveMonitoring from "./pages/LiveMonitoring.jsx";
 import { navGroups } from './data/dashboardData.js';
 import { clearUser, getUser, saveUser } from './auth.js';
 
@@ -24,7 +25,11 @@ export default function App() {
     setUser(null);
     navigate('/', { replace: true });
   };
-  const others = navGroups.flatMap((g) => g.items).filter((i) => i.path !== '/');
+  const others = navGroups
+  .flatMap((g) => g.items)
+  .filter(
+    (i) => i.path !== '/' && i.path !== '/live-monitoring'
+  );
 
   // Landing and auth are public. The dashboard stays exactly as built, at "/" and its sub-pages, once signed in.
   if (!user) {
@@ -44,6 +49,10 @@ export default function App() {
       <Route path="/signup" element={<Navigate to="/" replace />} />
       <Route element={<DashboardLayout onLogout={logout} />}>
         <Route path="/" element={<Overview />} />
+        <Route
+  path="/live-monitoring"
+  element={<LiveMonitoring />}
+/>
         {others.map((i) => <Route key={i.path} path={i.path} element={<Placeholder title={i.label} />} />)}
       </Route>
     </Routes>
