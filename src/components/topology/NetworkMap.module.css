@@ -1,0 +1,25 @@
+.map { position: relative; width: 100%; }
+.map svg { display: block; width: 100%; }
+.map text { fill: var(--ink); font-size: 14px; font-weight: 550; paint-order: stroke; stroke: var(--map-bg, var(--surface-sunken)); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; user-select: none; }
+.map .value { font-size: 13px; font-weight: 500; fill: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.map .over { fill: var(--critical); font-weight: 700; }
+.map .dim text { fill: var(--ink-muted); }
+.link { stroke: var(--rule-strong); }
+.linkOver { stroke: var(--critical); }
+.linkDown { stroke: var(--rule-strong); stroke-dasharray: 3 6; }
+.hit { stroke: transparent; stroke-width: 24px; }
+.control { cursor: pointer; outline: none; }
+.control:hover .link { stroke: var(--ink); }
+.control:focus-visible .hit { stroke: color-mix(in srgb, var(--focus) 45%, transparent); stroke-width: 12px; }
+.control[aria-pressed='true'] .hit { stroke: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: 14px; }
+.node { touch-action: none; }
+.shape { fill: var(--surface); stroke: var(--ink); stroke-width: 2px; }
+.dim .shape { stroke: var(--rule-strong); }
+.node:hover .shape { fill: var(--surface-hover); }
+.node[aria-pressed='true'] .shape, .picked .shape { fill: var(--ink); }
+.node:focus-visible .halo { stroke: var(--focus); }
+.affected .shape { fill: var(--critical); stroke: var(--critical); }
+.halo { fill: none; stroke: transparent; stroke-width: 2px; }
+.route { fill: none; stroke-linecap: round; pointer-events: none; }
+.moving { stroke-dasharray: 2 12; stroke-linecap: round; stroke: var(--map-bg, var(--surface-sunken)); animation: move 0.9s linear infinite; pointer-events: none; }
+@keyframes move { to { stroke-dashoffset: -14; } }

@@ -1,0 +1,46 @@
+/*
+ * Every colour, font and radius in the app is set here. To match an existing design,
+ * change these values, or point them at the variables your project already has.
+ *
+ * light-dark(a, b) uses a in light mode and b in dark mode. Any element with
+ * "color-scheme: dark" (the top bar and the network map) gets the dark values.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #0a181e);
+  --surface: light-dark(#ffffff, #112a34);
+  --surface-sunken: light-dark(#f1f4f4, #0d2129);
+  --surface-hover: light-dark(#e8eded, #183640);
+  --rule: light-dark(#d5dddf, #27454f);
+  --rule-strong: light-dark(#7e9097, #66838e);
+
+  --ink: light-dark(#11232b, #e9f0f2);
+  --ink-muted: light-dark(#52656d, #a3b7bf);
+  --action: light-dark(#11232b, #e9f0f2);
+  --on-action: light-dark(#ffffff, #0a181e);
+  --focus: light-dark(#1b64be, #8cc4ff);
+
+  /* Chart series. "Before" is today's routing, "after" is the RL agent. Checked for
+     colour-blind separation and contrast on both surfaces. */
+  --series-before: light-dark(#e0601c, #ea7233);
+  --series-after: light-dark(#257de0, #4a9df2);
+  --chart-band: light-dark(#dfe6e8, #24434e);
+  --chart-grid: light-dark(#e3e9ea, #21404b);
+
+  /* Status colours always appear with a text label. */
+  --critical: light-dark(#c92a2b, #ff7b7c);
+  --critical-soft: light-dark(#fdeaea, #43262b);
+  --high: light-dark(#e0762f, #f18a59);
+  --medium: light-dark(#dd9a00, #fbb315);
+  --low: light-dark(#7e9097, #8da4ad);
+  --good: light-dark(#0b7d1c, #4cc961);
+
+  --font: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+  --radius: 4px;
+  --page-width: 1320px;
+  --gutter: clamp(16px, 3vw, 32px);
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
